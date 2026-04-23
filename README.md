@@ -1,46 +1,58 @@
-# ELE2035-MATLAB-Stats-Coursework
-This repository contains the MATLAB source code and LaTeX report for the ELE2035 coursework. The project is divided into two core phases: empirical data analysis and the performance evaluation of a Multiple-Input Single-Output (MISO) communication system under jamming conditions.
-Project Overview
-Part 1: Statistical Data Analysis
+# ELE2035 MATLAB Coursework
 
-    Exploratory Data Analysis: Calculation of Mean, Variance, and Skewness for large-scale datasets.
+This project contains a series of MATLAB simulations and statistical analyses completed as part of the ELE2035 coursework. The work focuses on probability distributions, data analysis, and wireless communication system modelling using Monte Carlo simulation techniques.
 
-    Distribution Fitting: Comparison of empirical data against theoretical models (Exponential and Gaussian).
+## Overview
 
-    Bivariate Analysis: Investigation of signal-to-noise relationships using Scatter Plots, Covariance, and PMCC to verify independence and correlation.
+The coursework is divided into two main sections:
 
-Part 2: MISO System Performance
+- **Statistical Analysis of Random Data**
+- **Simulation of a MISO Communication System**
 
-    Monte Carlo Simulation: Generation of 100,000 realizations to simulate real-world channel fading.
+MATLAB is used throughout to analyse datasets, visualise distributions, and evaluate system performance under different conditions.
 
-    Link Budget & Rate Analysis: Calculation of achievable rates in the presence of an active jammer.
+---
 
-    Outage Probability: Analysis of system robustness based on target thresholds.
+## Question 1 - Statistical Analysis
 
-    Antenna Scaling: Comparative study of M=2 vs. M=50 antennas to demonstrate the impact of spatial diversity and rate stability (averaging effects) against interference.
+This section investigates the statistical properties of two datasets (`x` and `y`).
 
-Technical Stack
+### Key Tasks
 
-    Simulation: MATLAB (Signal Processing Toolbox)
+- Compute **mean, variance, and skewness** of dataset `x`
+- Generate and analyse the **Probability Density Function (PDF)**
+- Compare empirical data with a **theoretical exponential distribution**
+- Investigate the relationship between `x` and `y` using:
+  - Scatter plots
+  - Covariance
+  - Correlation coefficient
+- Model noise using:
+  - Extraction of noise component `n = y - x`
+  - Verification of **Gaussian (normal) distribution**
+  - Independence testing between signal and noise
 
-    Documentation: LaTeX (Scientific typesetting, amsmath, listings)
+### Key Findings
 
-Option 2: The "Quick Specs" Version (Concise)
-MATLAB Communication System Analysis
+- Dataset `x` is **highly positively skewed** and closely follows an **exponential distribution**
+- Strong linear relationship between `x` and `y` (**correlation ≈ 0.84**)
+- Noise component `n` is:
+  - Approximately **zero-mean**
+  - Follows a **Gaussian distribution**
+  - **Independent** of the signal
 
-A study on statistical signal processing and MISO (Multiple-Input Single-Output) system robustness.
-Key Features
+---
 
-    Monte Carlo Simulations: 100k iterations to model complex Gaussian channels.
+## Question 2 - MISO System Simulation
 
-    Interference Modeling: Evaluated system performance under varying Jammer Power (PJ​) and Antenna counts (M).
+This section models a **Multiple-Input Single-Output (MISO)** wireless system in the presence of interference.
 
-    Statistical Verification: PDF/CDF generation, Skewness analysis, and Correlation matrices to isolate noise components.
+### System Model
 
-    LaTeX Integrated: The full report is typeset in LaTeX with integrated MATLAB code blocks for reproducibility.
+- Transmit antennas: `M`
+- Transmit power: `P`
+- Jamming power: `Pj`
+- Channel model: Complex Gaussian (Rayleigh fading)
+- Achievable rate:
 
-Results at a Glance
-
-    MISO Scaling: Increasing antennas from 2 to 50 significantly mitigates jamming, reducing outage probability from ~28% to <1% even under high-interference scenarios (PJ​=100).
-
-    Noise Profile: Extracted noise component verified as Zero-Mean Gaussian and linearly independent of the source signal.
+```math
+R = \log_2 \left(1 + \frac{P \|h\|^2}{P_j |g|^2 + 1} \right)
